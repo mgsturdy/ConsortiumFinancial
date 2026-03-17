@@ -48,7 +48,7 @@ export const content = {
       name: "The Other Guys Painting",
       type: "Trades & Services",
       description: "Brand refresh and responsive website for a growing residential painting company.",
-      url: "https://sharesix.netlify.app",
+      url: "https://otherguyspainting.co/",
     },
     {
       name: "Proxima Health",
