@@ -18,7 +18,7 @@ Andrew Weir, MBA. Runs a multi-discipline financial firm in Winnipeg (multiple p
 
 ## Page Structure
 
-Single scrolling page. Two visual zones: Studio 1299 aesthetic (sections 1-3), then Consortium Financial brand zone (sections 5-10), bookended by a CTA (section 11).
+Single scrolling page. Studio 1299 aesthetic (sections 1-3), a visual transition (section 4), Consortium Financial brand zone (sections 5-10), and a closing CTA (section 11).
 
 ### Section 1: Hero
 
@@ -139,7 +139,7 @@ Single scrolling page. Two visual zones: Studio 1299 aesthetic (sections 1-3), t
 
 ### Section 10: Which Direction Resonates?
 
-- **Aesthetic:** Transitioning back toward Studio 1299 warmth
+- **Aesthetic:** Reverse gradient from dark back to cream (#F5F0EA), mirroring Section 4
 - **Content:** "These are starting points, not final answers. Let's talk about what feels right." Soft, non-pushy.
 
 ### Section 11: CTA
@@ -190,9 +190,46 @@ src/
     fonts.ts              # Google Fonts configuration
 ```
 
-## Key Architectural Decision
+## BrandDirection Props Contract
 
-`BrandDirection.tsx` is a single reusable component that accepts a brand config object (palette, logo SVG, font classes, UI sample content). It renders the full design system section for one direction. Called three times with different configs. This avoids triplicating layout code.
+```typescript
+interface BrandConfig {
+  name: string;                // "Prairie Authority"
+  slug: string;                // "prairie-authority"
+  background: string;          // Primary bg hex
+  colors: {
+    primary: string;
+    surface: string;
+    accent: string;
+    secondary: string;
+    light: string;
+  };
+  logo: React.FC<{ className?: string }>;  // SVG component
+  fonts: {
+    heading: string;           // Tailwind class from next/font variable
+    body: string;              // Tailwind class from next/font variable
+  };
+  rationale: string;
+}
+```
+
+The logo SVGs are created inline during implementation as React components (one per direction). Each is a simple geometric mark, not a production logo. Dimensions: 64x64 viewBox, rendered at various sizes via className.
+
+UI sample content (service card text, hero headline, button labels) is shared across all three directions to keep the comparison clean. Only palette, typography, and logo change. Sample content lives in `data/brands.ts` alongside the config.
+
+## Font Loading Strategy
+
+All 8 font families are loaded via `next/font/google` in `lib/fonts.ts` and exported as CSS variable classes. Each is applied to the root layout via className. Direction-specific fonts are applied within `BrandDirection.tsx` using the CSS variable (e.g., `font-[family-name:var(--font-lora)]`). This keeps font loading centralized and avoids layout shift.
+
+## Copy Strategy
+
+Final copy will be written during implementation in `data/content.ts`. The spec provides the intent and tone for each section. Key copy to write:
+- Hero headline and subtext
+- Process step descriptions (provided above)
+- Portfolio one-liners for each project
+- Brand positioning statement for CF intro
+- Brand voice sample snippets (one headline, one tagline, one service description)
+- Section transition lines
 
 ## Out of Scope
 
