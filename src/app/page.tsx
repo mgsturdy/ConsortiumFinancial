@@ -3,6 +3,7 @@ import { Process } from "@/components/sections/Process";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Transition } from "@/components/sections/Transition";
 import { BrandIntro } from "@/components/sections/BrandIntro";
+import { BrandDirections } from "@/components/sections/BrandDirections";
 import { content } from "@/data/content";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         heading={content.brandIntro.heading}
         positioning={content.brandIntro.positioning}
       />
+      <BrandDirections />
     </main>
   );
 }
