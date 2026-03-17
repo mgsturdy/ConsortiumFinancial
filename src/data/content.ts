@@ -43,6 +43,7 @@ export const content = {
       type: "Defense Technology",
       description: "Brand system and marketing platform for a defense-grade hydrogen power company.",
       url: "https://risehydrogen.netlify.app",
+      password: "RiseReviewBeta",
     },
     {
       name: "The Other Guys Painting",
@@ -55,6 +56,7 @@ export const content = {
       type: "Health Technology",
       description: "Brand identity and product site for an environmental toxin diagnostics platform.",
       url: "https://proximahealth.netlify.app",
+      password: "foryourreview",
     },
   ],
   transition: {

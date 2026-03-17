@@ -10,6 +10,7 @@ interface PortfolioItem {
   type: string;
   description: string;
   url: string;
+  password?: string;
 }
 
 export function Portfolio({ items }: { items: PortfolioItem[] }) {
@@ -38,6 +39,11 @@ export function Portfolio({ items }: { items: PortfolioItem[] }) {
                 <p className="text-sm text-[var(--s12-gray)] leading-relaxed mb-3">
                   {item.description}
                 </p>
+                {item.password && (
+                  <p className="text-[10px] font-mono text-[var(--s12-gray-light)] mb-3">
+                    Password: <span className="text-[var(--s12-black)]">{item.password}</span>
+                  </p>
+                )}
                 <span className="text-sm text-[var(--s12-orange)] font-medium">
                   View site &rarr;
                 </span>
