@@ -1,3 +1,4 @@
+import { PasswordGate } from "@/components/PasswordGate";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { Portfolio } from "@/components/sections/Portfolio";
@@ -11,6 +12,7 @@ import { content } from "@/data/content";
 
 export default function Home() {
   return (
+    <PasswordGate>
     <main>
       <Hero headline={content.hero.headline} subtext={content.hero.subtext} />
       <Process steps={content.process} />
@@ -35,5 +37,6 @@ export default function Home() {
         email={content.cta.email}
       />
     </main>
+    </PasswordGate>
   );
 }
