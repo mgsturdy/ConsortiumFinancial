@@ -17,7 +17,7 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
         <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--s12-orange)] mb-4">
           How We Work
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-6 lg:gap-8">
           {steps.map((s, i) => (
             <motion.div
               key={s.step}
