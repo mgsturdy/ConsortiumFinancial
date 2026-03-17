@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  /* Studio 1299 palette */
+  --s12-cream: #F5F0EA;
+  --s12-black: #1C1917;
+  --s12-orange: #D94F1E;
+  --s12-gray: #78716C;
+  --s12-gray-light: #A8A29E;
+  --s12-border: #E8E4DF;
+}
+
+body {
+  overflow-x: hidden;
+}
