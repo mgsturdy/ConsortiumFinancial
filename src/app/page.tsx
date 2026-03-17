@@ -4,6 +4,9 @@ import { Portfolio } from "@/components/sections/Portfolio";
 import { Transition } from "@/components/sections/Transition";
 import { BrandIntro } from "@/components/sections/BrandIntro";
 import { BrandDirections } from "@/components/sections/BrandDirections";
+import { BrandVoice } from "@/components/sections/BrandVoice";
+import { WhichDirection } from "@/components/sections/WhichDirection";
+import { CTA } from "@/components/sections/CTA";
 import { content } from "@/data/content";
 
 export default function Home() {
@@ -18,6 +21,19 @@ export default function Home() {
         positioning={content.brandIntro.positioning}
       />
       <BrandDirections />
+      <BrandVoice
+        tone={content.brandVoice.tone}
+        pillars={content.brandVoice.pillars}
+        sampleHeadline={content.brandVoice.sampleHeadline}
+        sampleTagline={content.brandVoice.sampleTagline}
+        sampleServiceDescription={content.brandVoice.sampleServiceDescription}
+      />
+      <WhichDirection text={content.whichDirection.text} />
+      <CTA
+        heading={content.cta.heading}
+        subtext={content.cta.subtext}
+        email={content.cta.email}
+      />
     </main>
   );
 }
