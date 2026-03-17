@@ -41,7 +41,7 @@ const PrairieAuthorityLogo: FC<{ className?: string }> = ({ className }) => (
 const RootedGrowthLogo: FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 64 64" fill="none" className={className}>
     <rect x="12" y="12" width="40" height="40" rx="2" stroke="#B87333" strokeWidth="2" />
-    <path d="M22 20L22 44M22 20L32 20M22 32L30 32" stroke="#8FBC8F" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M22 20L22 44M22 20L32 20M22 44L32 44" stroke="#8FBC8F" strokeWidth="2.5" strokeLinecap="round" />
     <path d="M36 20L36 44M36 20L46 20M36 32L44 32" stroke="#8FBC8F" strokeWidth="2.5" strokeLinecap="round" />
   </svg>
 );
